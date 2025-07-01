@@ -1,28 +1,24 @@
 import React from 'react';
-import StyledFooter from './StyledFooter';
+import {FooterContainer,
+  FooterText,
+  FooterNav,
+  FooterLinks,
+  FooterLinkItem } from './StyledFooter';
 
 const Footer = () => {
-  const {
-    FooterContainer,
-    FooterText,
-    FooterNav,
-    FooterLinks,
-    FooterLinkItem, 
-  } = StyledFooter;
-
   return (
     <FooterContainer>
       <FooterNav>
         <FooterLinks>
-          <FooterLinkItem>
-            <a href="/about">About Us</a>
-          </FooterLinkItem>
-          <FooterLinkItem>
-            <a href="/contact">Contact</a>
-          </FooterLinkItem>
-          <FooterLinkItem>
-            <a href="/privacy">Privacy Policy</a>
-          </FooterLinkItem>
+          <FooterLinkItem href="#home"> Home </FooterLinkItem> 
+          <FooterLinkItem href="#about"> About Us </FooterLinkItem>
+          <FooterLinkItem href="#contact"> Contact </FooterLinkItem>
+          <FooterLinkItem href="#services"> Services </FooterLinkItem>
+        </FooterLinks>
+        <FooterLinks>
+          <FooterLinkItem href="#privacy">Privacy Policy </FooterLinkItem>
+          <FooterLinkItem href="#terms">Terms of Service </FooterLinkItem>
+          <FooterLinkItem href="#cookies">Cookies Policy </FooterLinkItem>
         </FooterLinks>
       </FooterNav>
       <FooterText>&copy; {new Date().getFullYear()} BreathHolding. All rights reserved.</FooterText>

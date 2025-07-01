@@ -4,14 +4,15 @@
   "private": true,
   "dependencies": {
     "@testing-library/jest-dom": "^5.16.1",
-    "@testing-library/react": "^12.1.5",
-    "@testing-library/user-event": "^13.5.0",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.5.2",
+    "framer-motion": "^10.18.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "react-router-dom": "^7.1.1",
+    "react-router-dom": "^6.27.0",
     "react-scripts": "^5.0.1",
-    "styled-components": "^6.1.13",
-    "web-vitals": "^2.1.3"
+    "styled-components": "^5.3.11",
+    "web-vitals": "^3.5.0"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -22,7 +23,8 @@
   "eslintConfig": {
     "extends": [
       "react-app",
-      "react-app/jest"
+      "react-app/jest",
+      "eslint:recommended"
     ]
   },
   "browserslist": {
@@ -38,9 +40,6 @@
     ]
   },
   "devDependencies": {
-    "css-loader": "^7.1.2",
-    "sass": "^1.83.0",
-    "sass-loader": "^16.0.4",
-    "style-loader": "^4.0.0"
+    "sass": "^1.83.0"
   }
 }
