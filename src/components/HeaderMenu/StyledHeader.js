@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 
 export const MenuList = styled.ul`
   list-style-type: none;
@@ -14,7 +15,7 @@ export const MenuItem = styled.li`
   margin: 0 35px;
 `;
 
-export const MenuLink = styled.a`
+export const MenuLink = styled(Link)`
   text-decoration: none;
   color: #140627;
   padding: 5px 5px;

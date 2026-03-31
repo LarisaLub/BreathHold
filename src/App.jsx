@@ -1,37 +1,32 @@
 import HeaderMenu from './components/HeaderMenu';
 import React from 'react';
+import { Routes, Route } from 'react-router-dom';
 import './index.css';
 import './components/HeaderMenu/StyledHeader';
 import Footer from './components/Footer';
-import Figure from './components/Figure';
-//import { StyledFooter } from './components/Footer/StyledFooter';
+
+// Pages
+import Home from './Pages/Home';
+import About from './Pages/About';
+import Services from './Pages/Services';
+import Contact from './Pages/Contact';
+
 import { StyledApp } from './StyledApp';
-//import { StyledFigure } from './components/Figure/StyledFigure';
-//import { StyledPage } from './components/StyledPage/StyledPage'; 
-//import StyledFooter from './components/Footer/StyledFooter'; 
-//import StyledHeader from './components/HeaderMenu/StyledHeader';
-//import StyledMenu from './components/HeaderMenu/StyledMenu';
-//import StyledMenuItem from './components/HeaderMenu/StyledMenuItem';
-//
-//import { StyledFigure } from './components/Figure/StyledFigure';
 import { StyledPage } from './components/StyledPage/StyledPage';
-//import { StyledFooter } from './components/Footer/StyledFooter'; // Ensure this matches the actual export in `StyledFooter.js`
-//import { StyledHeader } from './components/HeaderMenu/StyledHeader';
-//import { StyledMenu } from './components/HeaderMenu/StyledMenu'; // Check if this file exists
-//import { StyledMenuItem } from './components/HeaderMenu/StyledMenuItem'; // Check if this file exists
-
-
 
 function App() {
   return (
     <StyledApp>
       <HeaderMenu /> 
-      <StyledPage > 
-       <Figure />
-      
-       </StyledPage>
+      <StyledPage> 
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </StyledPage>
       <Footer />
-     
     </StyledApp>
   );
 }

@@ -5,16 +5,16 @@ const HeaderMenu = () => {
   return (
     <MenuList>
       <MenuItem>
-        <MenuLink href="#home">Головна</MenuLink>
+        <MenuLink to="/">Головна</MenuLink>
       </MenuItem>
       <MenuItem>
-        <MenuLink href="#about">Про нас</MenuLink>
+        <MenuLink to="/about">Про нас</MenuLink>
       </MenuItem>
       <MenuItem>
-        <MenuLink href="#services">Додаткова інформація</MenuLink>
+        <MenuLink to="/services">Додаткова інформація</MenuLink>
       </MenuItem>
       <MenuItem>
-        <MenuLink href="#contact">Контакти</MenuLink>
+        <MenuLink to="/contact">Контакти</MenuLink>
       </MenuItem>
     </MenuList>
   );
