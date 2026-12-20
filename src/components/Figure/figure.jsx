@@ -660,7 +660,6 @@ const Figure = () => {
           </ControlsRow>
 
           <SpaceHint>
-            {t.trainer.spaceHint} ·{' '}
             <SafetyInlineLink as={Link} to="/description#safety">
               {t.trainer.safetyLink}
             </SafetyInlineLink>

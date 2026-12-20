@@ -24,10 +24,6 @@ const AppRoutes = () => {
             path="/about"
             element={<InfoPage title={t.aboutPage.title} body={t.aboutPage.body} />}
           />
-          <Route
-            path="/contacts"
-            element={<InfoPage title={t.contactsPage.title} body={t.contactsPage.body} />}
-          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </StyledPage>

@@ -25,9 +25,6 @@ const Footer = () => {
           <FooterLinkItem>
             <FooterLink to="/about">{t.nav.about}</FooterLink>
           </FooterLinkItem>
-          <FooterLinkItem>
-            <FooterLink to="/contacts">{t.nav.contacts}</FooterLink>
-          </FooterLinkItem>
         </FooterLinks>
       </FooterNav>
       <FooterText>

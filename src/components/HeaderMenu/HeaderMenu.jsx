@@ -36,9 +36,6 @@ const HeaderMenu = () => {
             <MenuItem>
               <MenuLink to="/about">{t.nav.about}</MenuLink>
             </MenuItem>
-            <MenuItem>
-              <MenuLink to="/contacts">{t.nav.contacts}</MenuLink>
-            </MenuItem>
           </MenuList>
         </nav>
 
