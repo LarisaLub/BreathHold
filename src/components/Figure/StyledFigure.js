@@ -222,6 +222,17 @@ export const SpaceHint = styled.p`
   font-size: 0.8rem;
   color: #7a7091;
   text-align: center;
+  line-height: 1.5;
+`;
+
+export const SafetyInlineLink = styled.a`
+  color: #6b4cb5;
+  text-decoration: underline;
+  font-weight: 500;
+
+  &:hover {
+    color: #3b9ab8;
+  }
 `;
 
 export const CompletedBanner = styled.div`

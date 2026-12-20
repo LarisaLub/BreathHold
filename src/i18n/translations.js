@@ -33,6 +33,7 @@ export const translations = {
       secShort: 'с',
       minShort: 'хв',
       spaceHint: 'Підказка: клавіша Пробіл запускає або ставить вправу на паузу',
+      safetyLink: 'Правила безпечної практики',
       phases: {
         inhale: 'Вдих',
         hold: 'Закрита затримка',
@@ -78,6 +79,34 @@ export const translations = {
       levelsTitle: 'Доступні рівні у тренажері',
       lapsWord: 'кіл',
       goToTrainer: 'Перейти до тренажера',
+    },
+    safety: {
+      modalTitle: 'Перед початком практики',
+      sectionTitle: 'Правила безпечної практики',
+      disclaimer:
+        'Цей застосунок призначений виключно для ознайомчих і тренувальних цілей та не замінює консультацію з лікарем або інструктором.',
+      items: [
+        {
+          title: 'Безпечне середовище',
+          text: 'Практикуйте лише в спокійній обстановці, сидячи. Категорично заборонено виконувати затримки дихання у воді (ванна, басейн, водойма), під час керування транспортом або в ситуаціях, де втрата свідомості може призвести до травми.',
+        },
+        {
+          title: 'Поступовість',
+          text: 'Не форсуйте дихання і не намагайтеся «перетерпіти» сильне бажання вдихнути. Збільшуйте тривалість затримок поступово, орієнтуючись на комфорт.',
+        },
+        {
+          title: 'Коли зупинитися',
+          text: "Негайно припиніть вправу, якщо з'явилося запаморочення, потемніння в очах, шум у вухах, прискорене серцебиття, тремтіння чи тривожність. Сядьте зручніше та кілька хвилин дихайте вільно й рівно.",
+        },
+        {
+          title: 'Протипоказання',
+          text: 'Утримайтеся від практик із затримкою дихання або проконсультуйтеся з лікарем, якщо у вас є неконтрольований артеріальний тиск, серцево-судинні захворювання, епілепсія, гострі респіраторні інфекції, сильна перевтома або під час вагітності.',
+        },
+      ],
+      checkboxLabel:
+        "Я розумію правила безпечної практики, не маю відомих мені протипоказань і зобов'язуюся не виконувати вправи у воді або за кермом.",
+      confirmButton: 'Почати практику',
+      cancelButton: 'Закрити',
     },
     aboutPage: {
       title: 'Про проєкт',
@@ -125,6 +154,7 @@ export const translations = {
       secShort: 's',
       minShort: 'min',
       spaceHint: 'Tip: press Spacebar to start or pause the session',
+      safetyLink: 'Safe Practice Guidelines',
       phases: {
         inhale: 'Inhale',
         hold: 'Closed Hold',
@@ -170,6 +200,34 @@ export const translations = {
       levelsTitle: 'Available Trainer Levels',
       lapsWord: 'cycles',
       goToTrainer: 'Open Trainer',
+    },
+    safety: {
+      modalTitle: 'Before You Begin',
+      sectionTitle: 'Safe Practice Guidelines',
+      disclaimer:
+        'This application is intended solely for educational and practice purposes and does not replace advice from a doctor or qualified instructor.',
+      items: [
+        {
+          title: 'Safe Environment',
+          text: 'Practice only in a calm setting while seated. Never perform breath holds in or near water (bath, pool, open water), while driving, or in any situation where losing consciousness could cause injury.',
+        },
+        {
+          title: 'Gradual Progress',
+          text: 'Do not force your breath or push through a strong urge to inhale. Increase breath-hold durations gradually, guided by comfort.',
+        },
+        {
+          title: 'When to Stop',
+          text: 'Stop the exercise immediately if you feel dizziness, lightheadedness, ringing in the ears, rapid heartbeat, trembling, or anxiety. Sit comfortably and breathe naturally and evenly for a few minutes.',
+        },
+        {
+          title: 'Contraindications',
+          text: 'Avoid breath-holding practices or consult a physician if you have uncontrolled blood pressure, cardiovascular conditions, epilepsy, acute respiratory infections, severe fatigue, or if you are pregnant.',
+        },
+      ],
+      checkboxLabel:
+        'I understand the safe practice guidelines, have no known contraindications, and agree never to practice in water or while driving.',
+      confirmButton: 'Begin Practice',
+      cancelButton: 'Close',
     },
     aboutPage: {
       title: 'About the Project',

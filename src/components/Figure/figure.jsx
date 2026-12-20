@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   BREATHING_LEVELS,
   formatTime,
@@ -7,6 +8,7 @@ import {
 } from '../../data/breathingLevels';
 import { useLanguage } from '../../context/LanguageContext';
 import { playPhaseCue, unlockAudio } from '../../utils/sound';
+import SafetyModal from '../SafetyModal/SafetyModal';
 import {
   CompletedBanner,
   ControlsRow,
@@ -23,6 +25,7 @@ import {
   ScheduleTable,
   SecondaryButton,
   SpaceHint,
+  SafetyInlineLink,
   StageCard,
   StyledFigure,
   TableCard,
@@ -132,12 +135,22 @@ function computeTrainerState(rows, elapsedSeconds) {
   };
 }
 
+const SAFETY_STORAGE_KEY = 'breathhold_safety_accepted';
+
 const Figure = () => {
   const { t } = useLanguage();
   const [levelIndex, setLevelIndex] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [safetyAccepted, setSafetyAccepted] = useState(() => {
+    try {
+      return window.localStorage.getItem(SAFETY_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [showSafetyModal, setShowSafetyModal] = useState(false);
 
   const lastFrameRef = useRef(null);
   const lastCueKeyRef = useRef(null);
@@ -263,6 +276,11 @@ const Figure = () => {
   }, [isRunning]);
 
   const handleToggleStart = useCallback(() => {
+    if (!isRunning && !safetyAccepted) {
+      setShowSafetyModal(true);
+      return;
+    }
+
     unlockAudio();
     if (state.isCompleted) {
       lastCueKeyRef.current = null;
@@ -271,6 +289,22 @@ const Figure = () => {
       return;
     }
     setIsRunning((prev) => !prev);
+  }, [isRunning, safetyAccepted, state.isCompleted]);
+
+  const handleConfirmSafety = useCallback(() => {
+    try {
+      window.localStorage.setItem(SAFETY_STORAGE_KEY, 'true');
+    } catch {
+      // Ignore storage restrictions
+    }
+    setSafetyAccepted(true);
+    setShowSafetyModal(false);
+    unlockAudio();
+    if (state.isCompleted) {
+      lastCueKeyRef.current = null;
+      setElapsedSeconds(0);
+    }
+    setIsRunning(true);
   }, [state.isCompleted]);
 
   // Spacebar shortcut for start/pause
@@ -625,7 +659,12 @@ const Figure = () => {
             </SecondaryButton>
           </ControlsRow>
 
-          <SpaceHint>{t.trainer.spaceHint}</SpaceHint>
+          <SpaceHint>
+            {t.trainer.spaceHint} ·{' '}
+            <SafetyInlineLink as={Link} to="/description#safety">
+              {t.trainer.safetyLink}
+            </SafetyInlineLink>
+          </SpaceHint>
 
           {state.isCompleted && (
             <CompletedBanner>
@@ -692,6 +731,12 @@ const Figure = () => {
           </TableScroll>
         </TableCard>
       </TrainerGrid>
+
+      <SafetyModal
+        isOpen={showSafetyModal}
+        onConfirm={handleConfirmSafety}
+        onClose={() => setShowSafetyModal(false)}
+      />
     </TrainerSection>
   );
 };
