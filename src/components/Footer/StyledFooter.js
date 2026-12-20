@@ -1,49 +1,47 @@
 import styled from 'styled-components';
+import { Link } from 'react-router-dom';
 
-const StyledFooter = {
-  FooterContainer: styled.footer`
-    background-color: #c4cde8;
-    color: #140627;
-    padding: 5px 5px;
-  border-radius: 5px;
-    text-align: center;
-    transition: background-color 0.3s ease;
-  `,
-  FooterText: styled.p`
-    margin: 0;
-    font-size: 14px;
-  `,
-  FooterNav: styled.nav`
-    margin-top: 20px;
-  `,
-  FooterLinks: styled.ul`
-    list-style: none;
-  
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    padding: 20px 0;
-  `,
-  FooterLinkItem: styled.li`
-    font-size: 16px;
+export const FooterContainer = styled.footer`
+  background-color: #c4cde8;
+  color: #140627;
+  padding: 20px 16px;
+  text-align: center;
+  border-top: 1px solid rgba(20, 6, 39, 0.08);
+`;
 
-    a {
-      text-decoration: none;
-      color: #140627;
-      padding: 5px 5px;
-      border-radius: 5px;
-      transition: background-color 0.3s ease;
+export const FooterNav = styled.nav`
+  margin-bottom: 12px;
+`;
 
-      &:hover {
-        background-color: #a1e0e8;
-        color: #000;
-      }
-    }
-  `,
-};
+export const FooterLinks = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+`;
 
-export default StyledFooter;
+export const FooterLinkItem = styled.li`
+  font-size: 0.92rem;
+`;
 
+export const FooterLink = styled(Link)`
+  text-decoration: none;
+  color: #140627;
+  padding: 5px 10px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 
+  &:hover {
+    background-color: #a1e0e8;
+    color: #000000;
+  }
+`;
 
-  
+export const FooterText = styled.p`
+  margin: 0;
+  font-size: 0.85rem;
+  color: #362952;
+`;

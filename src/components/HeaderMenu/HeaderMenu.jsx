@@ -1,22 +1,65 @@
-import React from "react";
-import { MenuList, MenuItem, MenuLink } from './StyledHeader';
+import React from 'react';
+import { useLanguage } from '../../context/LanguageContext';
+import {
+  BrandLink,
+  BrandMark,
+  HeaderBar,
+  HeaderInner,
+  LangButton,
+  LangSwitch,
+  MenuItem,
+  MenuLink,
+  MenuList,
+} from './StyledHeader';
 
 const HeaderMenu = () => {
+  const { lang, setLang, t } = useLanguage();
+
   return (
-    <MenuList>
-      <MenuItem>
-        <MenuLink href="#home">Головна</MenuLink>
-      </MenuItem>
-      <MenuItem>
-        <MenuLink href="#about">Про нас</MenuLink>
-      </MenuItem>
-      <MenuItem>
-        <MenuLink href="#services">Додаткова інформація</MenuLink>
-      </MenuItem>
-      <MenuItem>
-        <MenuLink href="#contact">Контакти</MenuLink>
-      </MenuItem>
-    </MenuList>
+    <HeaderBar>
+      <HeaderInner>
+        <BrandLink to="/">
+          <BrandMark aria-hidden="true">▽</BrandMark>
+          {t.brand}
+        </BrandLink>
+
+        <nav aria-label="Main navigation">
+          <MenuList>
+            <MenuItem>
+              <MenuLink to="/" end>
+                {t.nav.home}
+              </MenuLink>
+            </MenuItem>
+            <MenuItem>
+              <MenuLink to="/description">{t.nav.description}</MenuLink>
+            </MenuItem>
+            <MenuItem>
+              <MenuLink to="/about">{t.nav.about}</MenuLink>
+            </MenuItem>
+            <MenuItem>
+              <MenuLink to="/contacts">{t.nav.contacts}</MenuLink>
+            </MenuItem>
+          </MenuList>
+        </nav>
+
+        <LangSwitch role="group" aria-label="Language switch">
+          <LangButton
+            type="button"
+            $active={lang === 'uk'}
+            onClick={() => setLang('uk')}
+          >
+            UA
+          </LangButton>
+          <LangButton
+            type="button"
+            $active={lang === 'en'}
+            onClick={() => setLang('en')}
+          >
+            EN
+          </LangButton>
+        </LangSwitch>
+      </HeaderInner>
+    </HeaderBar>
   );
 };
 
