@@ -51,13 +51,15 @@ export const LevelTabs = styled.div`
 `;
 
 export const LevelTabButton = styled.button`
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
   border: 2px solid ${({ $active }) => ($active ? '#7c5cbf' : '#d8d2ea')};
   background: ${({ $active }) => ($active ? '#7c5cbf' : '#ffffff')};
-  color: ${({ $active }) => ($active ? '#ffffff' : '#2a1d47')};
-  padding: 10px 20px;
+  color: ${({ $active }) => ($active ? '#ffffff' : '#1c1038')};
+  padding: 9px 16px;
   border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: ${({ $active }) =>
@@ -67,6 +69,19 @@ export const LevelTabButton = styled.button`
     border-color: #7c5cbf;
     transform: translateY(-1px);
   }
+`;
+
+export const LevelTabName = styled.span`
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+`;
+
+export const LevelTabDuration = styled.span`
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: ${({ $active }) => ($active ? 'rgba(255, 255, 255, 0.82)' : '#766c8f')};
 `;
 
 export const TrainerGrid = styled.div`

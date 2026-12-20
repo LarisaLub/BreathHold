@@ -11,6 +11,8 @@ import {
   CompletedBanner,
   ControlsRow,
   LevelTabButton,
+  LevelTabDuration,
+  LevelTabName,
   LevelTabs,
   PrimaryButton,
   ProgressFill,
@@ -349,8 +351,12 @@ const Figure = () => {
             $active={idx === levelIndex}
             onClick={() => handleSelectLevel(idx)}
           >
-            {t.trainer.levelLabel} {lvl.id} ({t.trainer.inhalePrefix} {lvl.inhaleBase}
-            {lvl.part ? ` · ${lvl.part}` : ''})
+            <LevelTabName>
+              {t.trainer.levelLabel} {lvl.id}
+            </LevelTabName>
+            <LevelTabDuration $active={idx === levelIndex}>
+              ({Math.round(getLevelTotalDuration(lvl) / 60)} {t.trainer.minShort})
+            </LevelTabDuration>
           </LevelTabButton>
         ))}
       </LevelTabs>

@@ -31,6 +31,7 @@ export const translations = {
       elapsed: 'Минуло',
       total: 'Всього',
       secShort: 'с',
+      minShort: 'хв',
       spaceHint: 'Підказка: клавіша Пробіл запускає або ставить вправу на паузу',
       phases: {
         inhale: 'Вдих',
@@ -122,6 +123,7 @@ export const translations = {
       elapsed: 'Elapsed',
       total: 'Total',
       secShort: 's',
+      minShort: 'min',
       spaceHint: 'Tip: press Spacebar to start or pause the session',
       phases: {
         inhale: 'Inhale',
