@@ -1,31 +1,37 @@
 import React from 'react';
-import {FooterContainer,
-  FooterText,
-  FooterNav,
+import { useLanguage } from '../../context/LanguageContext';
+import {
+  FooterContainer,
+  FooterLink,
+  FooterLinkItem,
   FooterLinks,
-  FooterLinkItem } from './StyledFooter';
+  FooterNav,
+  FooterText,
+} from './StyledFooter';
 
 const Footer = () => {
+  const { t } = useLanguage();
+
   return (
     <FooterContainer>
-      <FooterNav>
+      <FooterNav aria-label="Footer navigation">
         <FooterLinks>
-          <FooterLinkItem href="#home"> Home </FooterLinkItem> 
-          <FooterLinkItem href="#about"> About Us </FooterLinkItem>
-          <FooterLinkItem href="#contact"> Contact </FooterLinkItem>
-          <FooterLinkItem href="#services"> Services </FooterLinkItem>
-        </FooterLinks>
-        <FooterLinks>
-          <FooterLinkItem href="#privacy">Privacy Policy </FooterLinkItem>
-          <FooterLinkItem href="#terms">Terms of Service </FooterLinkItem>
-          <FooterLinkItem href="#cookies">Cookies Policy </FooterLinkItem>
+          <FooterLinkItem>
+            <FooterLink to="/">{t.nav.home}</FooterLink>
+          </FooterLinkItem>
+          <FooterLinkItem>
+            <FooterLink to="/description">{t.nav.description}</FooterLink>
+          </FooterLinkItem>
+          <FooterLinkItem>
+            <FooterLink to="/about">{t.nav.about}</FooterLink>
+          </FooterLinkItem>
         </FooterLinks>
       </FooterNav>
-      <FooterText>&copy; {new Date().getFullYear()} BreathHolding. All rights reserved.</FooterText>
+      <FooterText>
+        &copy; {new Date().getFullYear()} {t.brand}. {t.footer.rights}
+      </FooterText>
     </FooterContainer>
   );
 };
 
 export default Footer;
-
-
