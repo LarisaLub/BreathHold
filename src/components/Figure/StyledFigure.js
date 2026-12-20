@@ -292,8 +292,8 @@ export const ScheduleRow = styled.tr`
   cursor: pointer;
   transition: background-color 0.15s ease;
   background-color: ${({ $active, $done, $highlighted }) => {
-    if ($active) return '#e5dbfa';
-    if ($highlighted) return '#f2eff8';
+    if ($active) return '#ddd0fa';
+    if ($highlighted) return '#e9e6f0';
     if ($done) return '#faf9fd';
     return '#ffffff';
   }};
@@ -304,7 +304,16 @@ export const ScheduleRow = styled.tr`
   }};
   font-weight: ${({ $active, $highlighted }) => ($active ? 700 : $highlighted ? 600 : 400)};
 
+  td:first-child {
+    border-left: 3px solid
+      ${({ $active, $highlighted }) => {
+        if ($active) return '#7c5cbf';
+        if ($highlighted) return '#9c92b3';
+        return 'transparent';
+      }};
+  }
+
   &:hover {
-    background-color: ${({ $active }) => ($active ? '#dfd2fa' : '#f3eefc')};
+    background-color: ${({ $active }) => ($active ? '#d5c4f8' : '#efe9fb')};
   }
 `;

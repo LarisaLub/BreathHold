@@ -349,7 +349,8 @@ const Figure = () => {
             $active={idx === levelIndex}
             onClick={() => handleSelectLevel(idx)}
           >
-            {t.trainer.levelLabel} {lvl.id} ({t.trainer.inhalePrefix} {lvl.inhaleBase})
+            {t.trainer.levelLabel} {lvl.id} ({t.trainer.inhalePrefix} {lvl.inhaleBase}
+            {lvl.part ? ` · ${lvl.part}` : ''})
           </LevelTabButton>
         ))}
       </LevelTabs>

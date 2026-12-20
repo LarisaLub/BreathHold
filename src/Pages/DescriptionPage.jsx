@@ -157,7 +157,8 @@ const DescriptionPage = () => {
           {BREATHING_LEVELS.map((lvl) => (
             <LevelSummaryCard key={lvl.id}>
               <h3>
-                {t.trainer.levelLabel} {lvl.id} ({t.trainer.inhalePrefix} {lvl.inhaleBase})
+                {t.trainer.levelLabel} {lvl.id} ({t.trainer.inhalePrefix} {lvl.inhaleBase}
+                {lvl.part ? ` · ${lvl.part}` : ''})
               </h3>
               <p>
                 {lvl.rows.length} {t.descriptionPage.lapsWord} ·{' '}
