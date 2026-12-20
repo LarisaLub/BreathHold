@@ -20,6 +20,10 @@ const PHASE_FREQUENCIES = {
   complete: 587.33,
 };
 
+export function unlockAudio() {
+  getAudioContext();
+}
+
 export function playPhaseCue(phase) {
   const ctx = getAudioContext();
   if (!ctx) return;

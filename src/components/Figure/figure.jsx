@@ -6,7 +6,7 @@ import {
   getRowDuration,
 } from '../../data/breathingLevels';
 import { useLanguage } from '../../context/LanguageContext';
-import { playPhaseCue } from '../../utils/sound';
+import { playPhaseCue, unlockAudio } from '../../utils/sound';
 import {
   CompletedBanner,
   ControlsRow,
@@ -220,7 +220,48 @@ const Figure = () => {
     }
   }, [state.rowIndex, levelIndex]);
 
+  // Keep screen awake on mobile devices while session is active
+  useEffect(() => {
+    if (!isRunning || typeof navigator === 'undefined' || !navigator.wakeLock) {
+      return undefined;
+    }
+
+    let wakeLock = null;
+    let active = true;
+
+    const requestLock = async () => {
+      try {
+        const lock = await navigator.wakeLock.request('screen');
+        if (active) {
+          wakeLock = lock;
+        } else {
+          lock.release().catch(() => {});
+        }
+      } catch {
+        // Ignore if battery saver or browser disallows wake lock
+      }
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && active) {
+        requestLock();
+      }
+    };
+
+    requestLock();
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      active = false;
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (wakeLock) {
+        wakeLock.release().catch(() => {});
+      }
+    };
+  }, [isRunning]);
+
   const handleToggleStart = useCallback(() => {
+    unlockAudio();
     if (state.isCompleted) {
       lastCueKeyRef.current = null;
       setElapsedSeconds(0);
