@@ -54,11 +54,39 @@ export const translations = {
       },
     },
     descriptionPage: {
-      title: 'Опис методики',
-      placeholderBadge: 'Чернетка сторінки — текст буде доповнено',
-      intro:
-        'Тут буде розміщено детальний опис дихальної методики, правила виконання, рекомендації щодо переходів між рівнями та протипоказання.',
-      legendTitle: 'Позначення фаз трикутника',
+      title: 'Кумбхака — Опис методики',
+      introParagraphs: [
+        'Кумбхака (санскр. कुम्भक, буквально «глечик» або «посудина») — це затримка дихання в пранаямі (йогічних дихальних практиках). Назва походить від образу глечика, який утримує в собі воду чи повітря — так само практика утримує прану (життєву енергію) всередині.',
+        'У класичних текстах кумбхаку вважають ключовим елементом пранаями — саме їй приписують стабілізацію уваги й «заспокоєння» коливань розуму.',
+      ],
+      pranayamaHeading: 'Пранаяма',
+      posture: {
+        title: 'I. Поза',
+        tibetan: [
+          'ཟབ་མོ་སྦྱོར་བ་བཞི་ལྡན་གྱིས། བུམ་ཅན་དབང་དུ་བྱེད་པའི་ཐབས།',
+          'ལུས་གནད་རྣམ་སྣང་ཆོས་བདུན་ལྡན། ལག་གཡས་པུས་གོང་གཡོན་དང་གཡས།',
+          'སྙིང་ཁར་བཏུད་དེ་སེ་གོལ་གཏོག',
+        ],
+        text: 'Метод оволодіння кумбхакою за допомогою чотирьох глибоких застосувань. Сидячи в позі Вайрочани із сімома особливостями [семиточковість], торкніться правою рукою лівого коліна, потім — правого коліна, потім — грудей, потім клацніть пальцями.',
+        imageAlt: 'Поза для практики пранаями та кумбхаки',
+      },
+      concentration: {
+        title: 'II. Зосередження',
+        paragraphs: [
+          'Метод зосередження полягає в уважному слідуванні за потоком дихання.',
+          'У цій вправі потрібно зберігати присутність, не відволікаючись, і зосередити увагу на чотирьох фазах пранаями: вдиху, затримці на вдиху («закритій затримці»), видиху та затримці на видиху («порожній затримці»).',
+        ],
+      },
+      breathingMethod: {
+        title: 'III. Метод дихання',
+        tibetan: [
+          'རླུང་གནད་བཞི་ཕྱག་སྲེབ་པ་སྟེ། བཞི་ཕྱག་འདུག་སྐྱིལ་འཕེན་སྟོང་ནས།',
+          'རྫོགས་འདུག་དྲུག་སྐྱིལ་འཕེན་སྟོང་རྫོགས། བཞི་རྫོགས་གཉིས་སུ་སྐྱིལ་བ་སོགས།',
+          'སྐྱིལ་བ་འཕེན་སྟོང་ཉིས་ལྡབ་བར། རླུང་སྦྱོར་སྐྱིལ་བསྐྱེད་འཕེན་སྟོང་མཉམ།',
+        ],
+        text: 'Метод дихання (базується) на циклах із чотирьох (рахунків): починаючи з чотирьох рахунків відповідно для вдиху, затримки на вдиху та видиху разом із затримкою на видиху, (ви переходите до) циклу з (чотирьох рахунків) для вдиху, шести рахунків для затримки на вдиху та циклу (із чотирьох рахунків) для видиху й затримки на видиху. Далі вдих, як і раніше, виконується протягом одного циклу, тоді як затримка на вдиху збільшується до двох циклів тощо. Тобто доки вона не стане вдвічі довшою за видих і затримку на видиху, затримка на вдиху щоразу збільшується на два рахунки, тоді як тривалість видиху має дорівнювати тривалості затримки на видиху.',
+      },
+      legendTitle: 'Позначення фаз у тренажері',
       legendItems: [
         {
           code: 'ВД',
@@ -72,11 +100,11 @@ export const translations = {
         },
         {
           code: 'В+ПЗ',
-          name: 'Видих разом із пустою затримкою',
+          name: 'Видих разом із порожньою затримкою',
           desc: 'М’ячик спускається по правій стороні вниз до початкової точки.',
         },
       ],
-      levelsTitle: 'Доступні рівні у тренажері',
+      levelsTitle: 'Рівні практики у тренажері',
       lapsWord: 'кіл',
       goToTrainer: 'Перейти до тренажера',
     },
@@ -110,7 +138,7 @@ export const translations = {
     },
     aboutPage: {
       title: 'Про проєкт',
-      body: 'BreathHolding — це простий і спокійний веб-тренажер для регулярної практики дихальних вправ за покроковою таблицею ритмів. Сторінку буде доповнено особистою історією та деталями проєкту.',
+      body: 'BreathHolding — це спокійний візуальний тренажер для регулярної практики кумбхаки та пранаями за покроковою таблицею дихальних циклів. Проєкт створено з любов’ю, щоб підтримувати уважну та послідовну щоденну практику без відволікання на секундомір.',
     },
     contactsPage: {
       title: 'Контакти',
@@ -175,11 +203,39 @@ export const translations = {
       },
     },
     descriptionPage: {
-      title: 'Method Guide',
-      placeholderBadge: 'Draft page — full description coming soon',
-      intro:
-        'This page will hold the full explanation of the breathing method, practice instructions, progression guidelines, and safety notes.',
-      legendTitle: 'Triangle Phase Legend',
+      title: 'Kumbhaka — Method Guide',
+      introParagraphs: [
+        'Kumbhaka (Sanskrit: कुम्भक, literally “pot” or “vessel”) is breath retention in pranayama (yogic breathing practices). The name comes from the image of a vessel holding water or air — likewise, the practice gently holds prana (vital energy) within.',
+        'In classical texts, kumbhaka is regarded as a key element of pranayama, credited with stabilizing attention and calming the fluctuations of the mind.',
+      ],
+      pranayamaHeading: 'Pranayama',
+      posture: {
+        title: 'I. Posture',
+        tibetan: [
+          'ཟབ་མོ་སྦྱོར་བ་བཞི་ལྡན་གྱིས། བུམ་ཅན་དབང་དུ་བྱེད་པའི་ཐབས།',
+          'ལུས་གནད་རྣམ་སྣང་ཆོས་བདུན་ལྡན། ལག་གཡས་པུས་གོང་གཡོན་དང་གཡས།',
+          'སྙིང་ཁར་བཏུད་དེ་སེ་གོལ་གཏོག',
+        ],
+        text: 'The method of mastering kumbhaka through the four profound applications. Seated in the seven-point posture of Vairochana, touch the left knee with the right hand, then the right knee, then the chest, and then snap the fingers.',
+        imageAlt: 'Seated posture for pranayama and kumbhaka practice',
+      },
+      concentration: {
+        title: 'II. Concentration',
+        paragraphs: [
+          'The method of concentration consists in attentively following the flow of the breath.',
+          'During this practice, maintain steady presence without distraction, focusing your awareness on the four phases of pranayama: inhalation, retention after inhalation (“closed hold”), exhalation, and retention after exhalation (“empty hold”).',
+        ],
+      },
+      breathingMethod: {
+        title: 'III. Breathing Method',
+        tibetan: [
+          'རླུང་གནད་བཞི་ཕྱག་སྲེབ་པ་སྟེ། བཞི་ཕྱག་འདུག་སྐྱིལ་འཕེན་སྟོང་ནས།',
+          'རྫོགས་འདུག་དྲུག་སྐྱིལ་འཕེན་སྟོང་རྫོགས། བཞི་རྫོགས་གཉིས་སུ་སྐྱིལ་བ་སོགས།',
+          'སྐྱིལ་བ་འཕེན་སྟོང་ཉིས་ལྡབ་བར། རླུང་སྦྱོར་སྐྱིལ་བསྐྱེད་འཕེན་སྟོང་མཉམ།',
+        ],
+        text: 'The breathing method is based on cycles of four counts: starting with four counts each for inhalation, closed retention, and exhalation together with empty retention, you progress to four counts of inhalation, six counts of closed retention, and four counts for exhalation with empty retention. Inhalation remains one cycle while closed retention increases up to two cycles, and so on — increasing closed retention by two counts each time until it becomes twice as long as exhalation plus empty retention, while exhalation and empty retention remain equal in length.',
+      },
+      legendTitle: 'Trainer Phase Legend',
       legendItems: [
         {
           code: 'IN',
@@ -197,7 +253,7 @@ export const translations = {
           desc: 'The ball descends along the right edge back down to the starting point.',
         },
       ],
-      levelsTitle: 'Available Trainer Levels',
+      levelsTitle: 'Practice Levels in the Trainer',
       lapsWord: 'cycles',
       goToTrainer: 'Open Trainer',
     },
@@ -231,7 +287,7 @@ export const translations = {
     },
     aboutPage: {
       title: 'About the Project',
-      body: 'BreathHolding is a calm, focused web trainer for practicing structured breathing progressions. More details about the project will be added here.',
+      body: 'BreathHolding is a calm visual trainer for regular kumbhaka and pranayama practice following a structured progression of breathing cycles. Created to support steady, attentive daily practice without needing to watch a stopwatch.',
     },
     contactsPage: {
       title: 'Contacts',

@@ -4,7 +4,11 @@ import { NavLink } from 'react-router-dom';
 export const HeaderBar = styled.header`
   background-color: #c4cde8;
   border-bottom: 1px solid rgba(20, 6, 39, 0.08);
-  padding: 14px 20px;
+  padding: 22px 24px;
+
+  @media (max-width: 640px) {
+    padding: 14px 16px;
+  }
 `;
 
 export const HeaderInner = styled.div`
@@ -48,7 +52,11 @@ export const MenuList = styled.ul`
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 24px;
+
+  @media (max-width: 640px) {
+    gap: 10px;
+  }
 `;
 
 export const MenuItem = styled.li`
@@ -58,9 +66,9 @@ export const MenuItem = styled.li`
 export const MenuLink = styled(NavLink)`
   text-decoration: none;
   color: #140627;
-  padding: 8px 14px;
+  padding: 10px 18px;
   border-radius: 999px;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 500;
   transition: background-color 0.2s ease, color 0.2s ease;
 

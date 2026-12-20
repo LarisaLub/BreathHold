@@ -7,12 +7,13 @@ import {
   formatTime,
   getLevelTotalDuration,
 } from '../data/breathingLevels';
+import postureImage from '../assets/img/posture-kumbhaka.png';
 
 const PageContainer = styled.section`
   width: 100%;
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
-  padding: 36px 20px 52px;
+  padding: 36px 20px 56px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -20,39 +21,110 @@ const PageContainer = styled.section`
 `;
 
 const Card = styled.div`
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid #e3def2;
   border-radius: 24px;
-  padding: 32px 28px;
+  padding: 32px 30px;
   box-shadow: 0 14px 38px rgba(20, 6, 39, 0.06);
-`;
 
-const DraftBadge = styled.span`
-  display: inline-block;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #5b3da8;
-  background: #efe8fc;
-  padding: 6px 12px;
-  border-radius: 999px;
-  margin-bottom: 14px;
+  @media (max-width: 600px) {
+    padding: 24px 20px;
+  }
 `;
 
 const Title = styled.h1`
-  margin: 0 0 12px;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 16px;
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  color: #140627;
+  letter-spacing: -0.02em;
+`;
+
+const BodyParagraph = styled.p`
+  margin: 0 0 14px;
+  font-size: 0.99rem;
+  line-height: 1.7;
+  color: #3d3354;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+`;
+
+const PranayamaLabel = styled.div`
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b4cb5;
+  margin-bottom: 18px;
+`;
+
+const MethodStep = styled.div`
+  padding-top: 22px;
+  margin-top: 22px;
+  border-top: 1px solid #ece6f7;
+
+  &:first-of-type {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+  }
+`;
+
+const StepTitle = styled.h2`
+  margin: 0 0 14px;
+  font-size: 1.2rem;
   color: #140627;
 `;
 
-const Lead = styled.p`
-  margin: 0 0 28px;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: #463c5e;
+const PostureLayout = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 24px;
+  align-items: center;
+
+  @media (max-width: 680px) {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+`;
+
+const PostureFigure = styled.figure`
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #faf9fd;
+  border: 1px solid #ece6f7;
+  border-radius: 18px;
+  padding: 14px;
+
+  img {
+    width: 100%;
+    max-width: 170px;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+`;
+
+const TibetanVerse = styled.blockquote`
+  margin: 0 0 14px;
+  padding: 14px 18px;
+  background: #f7f4fc;
+  border-left: 3px solid #8b5cf6;
+  border-radius: 0 14px 14px 0;
+  color: #2c1e4a;
+  font-size: 1.04rem;
+  line-height: 1.9;
+
+  p {
+    margin: 0;
+  }
 `;
 
 const SectionHeading = styled.h2`
-  margin: 24px 0 14px;
+  margin: 0 0 16px;
   font-size: 1.2rem;
   color: #140627;
 `;
@@ -61,6 +133,7 @@ const LegendGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
+  margin-bottom: 26px;
 `;
 
 const LegendItem = styled.div`
@@ -71,7 +144,7 @@ const LegendItem = styled.div`
 
   strong {
     display: inline-block;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #ffffff;
     background: #6c5ce7;
     padding: 3px 10px;
@@ -95,8 +168,8 @@ const LegendItem = styled.div`
 
 const LevelsList = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
   margin-bottom: 26px;
 `;
 
@@ -104,29 +177,29 @@ const LevelSummaryCard = styled.div`
   background: #f8f6fc;
   border: 1px solid #e7e0f5;
   border-radius: 16px;
-  padding: 16px;
+  padding: 14px 16px;
 
   h3 {
-    margin: 0 0 6px;
-    font-size: 1rem;
+    margin: 0 0 4px;
+    font-size: 0.98rem;
     color: #140627;
   }
 
   p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: #52476b;
   }
 `;
 
 const SafetyCard = styled(Card)`
   border-color: #d9cef2;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
 `;
 
 const SafetyDisclaimer = styled.p`
   margin: 0 0 18px;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   line-height: 1.6;
   color: #44395e;
   background: #f5f1fc;
@@ -138,7 +211,7 @@ const SafetyDisclaimer = styled.p`
 const SafetyList = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 `;
 
 const SafetyItem = styled.div`
@@ -155,7 +228,7 @@ const SafetyItem = styled.div`
 
   p {
     margin: 0;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     line-height: 1.6;
     color: #463c5e;
   }
@@ -167,7 +240,7 @@ const ActionLink = styled(Link)`
   background: linear-gradient(135deg, #3b9ab8 0%, #6c5ce7 100%);
   color: #ffffff;
   font-weight: 600;
-  padding: 11px 24px;
+  padding: 11px 26px;
   border-radius: 999px;
   box-shadow: 0 8px 20px rgba(108, 92, 231, 0.25);
 
@@ -179,6 +252,7 @@ const ActionLink = styled(Link)`
 const DescriptionPage = () => {
   const { t } = useLanguage();
   const { hash } = useLocation();
+  const desc = t.descriptionPage;
 
   useEffect(() => {
     if (hash === '#safety') {
@@ -192,13 +266,54 @@ const DescriptionPage = () => {
   return (
     <PageContainer>
       <Card>
-        <DraftBadge>{t.descriptionPage.placeholderBadge}</DraftBadge>
-        <Title>{t.descriptionPage.title}</Title>
-        <Lead>{t.descriptionPage.intro}</Lead>
+        <Title>{desc.title}</Title>
+        {desc.introParagraphs.map((para, idx) => (
+          <BodyParagraph key={idx}>{para}</BodyParagraph>
+        ))}
+      </Card>
 
-        <SectionHeading>{t.descriptionPage.legendTitle}</SectionHeading>
+      <Card>
+        <PranayamaLabel>{desc.pranayamaHeading}</PranayamaLabel>
+
+        <MethodStep>
+          <StepTitle>{desc.posture.title}</StepTitle>
+          <PostureLayout>
+            <div>
+              <TibetanVerse lang="bo">
+                {desc.posture.tibetan.map((line, idx) => (
+                  <p key={idx}>{line}</p>
+                ))}
+              </TibetanVerse>
+              <BodyParagraph>{desc.posture.text}</BodyParagraph>
+            </div>
+            <PostureFigure>
+              <img src={postureImage} alt={desc.posture.imageAlt} />
+            </PostureFigure>
+          </PostureLayout>
+        </MethodStep>
+
+        <MethodStep>
+          <StepTitle>{desc.concentration.title}</StepTitle>
+          {desc.concentration.paragraphs.map((para, idx) => (
+            <BodyParagraph key={idx}>{para}</BodyParagraph>
+          ))}
+        </MethodStep>
+
+        <MethodStep>
+          <StepTitle>{desc.breathingMethod.title}</StepTitle>
+          <TibetanVerse lang="bo">
+            {desc.breathingMethod.tibetan.map((line, idx) => (
+              <p key={idx}>{line}</p>
+            ))}
+          </TibetanVerse>
+          <BodyParagraph>{desc.breathingMethod.text}</BodyParagraph>
+        </MethodStep>
+      </Card>
+
+      <Card>
+        <SectionHeading>{desc.legendTitle}</SectionHeading>
         <LegendGrid>
-          {t.descriptionPage.legendItems.map((item) => (
+          {desc.legendItems.map((item) => (
             <LegendItem key={item.code}>
               <strong>{item.code}</strong>
               <h3>{item.name}</h3>
@@ -207,7 +322,7 @@ const DescriptionPage = () => {
           ))}
         </LegendGrid>
 
-        <SectionHeading>{t.descriptionPage.levelsTitle}</SectionHeading>
+        <SectionHeading>{desc.levelsTitle}</SectionHeading>
         <LevelsList>
           {BREATHING_LEVELS.map((lvl) => (
             <LevelSummaryCard key={lvl.id}>
@@ -215,18 +330,18 @@ const DescriptionPage = () => {
                 {t.trainer.levelLabel} {lvl.id}
               </h3>
               <p>
-                {lvl.rows.length} {t.descriptionPage.lapsWord} ·{' '}
+                {lvl.rows.length} {desc.lapsWord} ·{' '}
                 {formatTime(getLevelTotalDuration(lvl))}
               </p>
             </LevelSummaryCard>
           ))}
         </LevelsList>
 
-        <ActionLink to="/">{t.descriptionPage.goToTrainer}</ActionLink>
+        <ActionLink to="/">{desc.goToTrainer}</ActionLink>
       </Card>
 
       <SafetyCard id="safety">
-        <SectionHeading style={{ marginTop: 0 }}>{t.safety.sectionTitle}</SectionHeading>
+        <SectionHeading>{t.safety.sectionTitle}</SectionHeading>
         <SafetyDisclaimer>{t.safety.disclaimer}</SafetyDisclaimer>
         <SafetyList>
           {t.safety.items.map((item) => (
