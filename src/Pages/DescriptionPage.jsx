@@ -35,7 +35,7 @@ const Card = styled.div`
 const Title = styled.h1`
   margin: 0 0 16px;
   font-size: clamp(1.55rem, 3vw, 2.05rem);
-  color: #140627;
+  color: #2c1518;
   letter-spacing: -0.02em;
 `;
 
@@ -43,7 +43,7 @@ const BodyParagraph = styled.p`
   margin: 0 0 14px;
   font-size: 0.99rem;
   line-height: 1.7;
-  color: #3d3354;
+  color: #4a383c;
 
   &:last-child {
     margin-bottom: 0;
@@ -55,7 +55,7 @@ const PranayamaLabel = styled.div`
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #6b4cb5;
+  color: #b83e2e;
   margin-bottom: 18px;
 `;
 
@@ -74,7 +74,7 @@ const MethodStep = styled.div`
 const StepTitle = styled.h2`
   margin: 0 0 14px;
   font-size: 1.2rem;
-  color: #140627;
+  color: #2c1518;
 `;
 
 const PostureLayout = styled.div`
@@ -126,7 +126,7 @@ const TibetanVerse = styled.blockquote`
 const SectionHeading = styled.h2`
   margin: 0 0 16px;
   font-size: 1.2rem;
-  color: #140627;
+  color: #2c1518;
 `;
 
 const LegendGrid = styled.div`

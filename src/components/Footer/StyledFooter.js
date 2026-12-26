@@ -2,11 +2,11 @@ import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 
 export const FooterContainer = styled.footer`
-  background-color: #c4cde8;
-  color: #140627;
+  background: linear-gradient(135deg, #e67e35 0%, #d45233 50%, #a82e2b 100%);
+  color: rgba(255, 255, 255, 0.94);
   padding: 20px 16px;
   text-align: center;
-  border-top: 1px solid rgba(20, 6, 39, 0.08);
+  border-top: 1px solid rgba(255, 235, 215, 0.24);
 `;
 
 export const FooterNav = styled.nav`
@@ -29,19 +29,19 @@ export const FooterLinkItem = styled.li`
 
 export const FooterLink = styled(Link)`
   text-decoration: none;
-  color: #140627;
+  color: rgba(255, 255, 255, 0.94);
   padding: 5px 10px;
   border-radius: 999px;
   transition: background-color 0.2s ease, color 0.2s ease;
 
   &:hover {
-    background-color: #a1e0e8;
-    color: #000000;
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
   }
 `;
 
 export const FooterText = styled.p`
   margin: 0;
   font-size: 0.85rem;
-  color: #362952;
+  color: rgba(255, 245, 238, 0.86);
 `;

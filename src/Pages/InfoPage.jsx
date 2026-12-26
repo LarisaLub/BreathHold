@@ -19,14 +19,14 @@ const Card = styled.div`
   h1 {
     margin: 0 0 14px;
     font-size: clamp(1.5rem, 3vw, 2rem);
-    color: #140627;
+    color: #2c1518;
   }
 
   p {
     margin: 0;
     font-size: 1rem;
     line-height: 1.7;
-    color: #463c5e;
+    color: #4a383c;
   }
 `;
 
