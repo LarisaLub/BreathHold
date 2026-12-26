@@ -289,8 +289,7 @@ export const TableHeader = styled.div`
 `;
 
 export const TableScroll = styled.div`
-  max-height: 440px;
-  overflow-y: auto;
+  overflow: hidden;
   border-radius: 14px;
   border: 1px solid #ebe6f5;
 `;
@@ -302,20 +301,21 @@ export const ScheduleTable = styled.table`
   text-align: center;
 
   thead th {
-    position: sticky;
-    top: 0;
     background: #1d1136;
     color: #ffffff;
     padding: 10px 8px;
     font-weight: 600;
     font-size: 0.84rem;
     letter-spacing: 0.03em;
-    z-index: 1;
   }
 
   tbody td {
-    padding: 9px 8px;
+    padding: 8px 8px;
     border-bottom: 1px solid #efeaf8;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
   }
 `;
 
