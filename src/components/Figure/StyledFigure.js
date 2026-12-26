@@ -32,14 +32,15 @@ export const TrainerTitle = styled.h1`
   margin: 0 0 8px;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 700;
-  color: #140627;
+  color: #e67e35;
   letter-spacing: -0.02em;
 `;
 
 export const TrainerSubtitle = styled.p`
   margin: 0;
-  font-size: 0.98rem;
-  color: #514766;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #d47131;
 `;
 
 export const LevelTabs = styled.div`
@@ -55,18 +56,21 @@ export const LevelTabButton = styled.button`
   align-items: baseline;
   justify-content: center;
   gap: 6px;
-  border: 2px solid ${({ $active }) => ($active ? '#7c5cbf' : '#d8d2ea')};
-  background: ${({ $active }) => ($active ? '#7c5cbf' : '#ffffff')};
-  color: ${({ $active }) => ($active ? '#ffffff' : '#1c1038')};
+  border: 2px solid ${({ $active }) => ($active ? 'transparent' : '#e6d8d4')};
+  background: ${({ $active }) =>
+    $active
+      ? 'linear-gradient(135deg, #a82e2b 0%, #d45233 52%, #e67e35 100%)'
+      : '#ffffff'};
+  color: ${({ $active }) => ($active ? '#ffffff' : '#2c1518')};
   padding: 9px 16px;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: ${({ $active }) =>
-    $active ? '0 6px 18px rgba(124, 92, 191, 0.28)' : '0 2px 6px rgba(20, 6, 39, 0.05)'};
+    $active ? '0 6px 18px rgba(184, 62, 46, 0.28)' : '0 2px 6px rgba(44, 21, 24, 0.05)'};
 
   &:hover {
-    border-color: #7c5cbf;
+    border-color: ${({ $active }) => ($active ? 'transparent' : '#d45233')};
     transform: translateY(-1px);
   }
 `;
@@ -81,7 +85,7 @@ export const LevelTabDuration = styled.span`
   font-size: 0.78rem;
   font-weight: 400;
   line-height: 1.2;
-  color: ${({ $active }) => ($active ? 'rgba(255, 255, 255, 0.82)' : '#766c8f')};
+  color: ${({ $active }) => ($active ? 'rgba(255, 255, 255, 0.88)' : '#7d6469')};
 `;
 
 export const TrainerGrid = styled.div`
@@ -173,8 +177,8 @@ export const PrimaryButton = styled.button`
   border: none;
   background: ${({ $running }) =>
     $running
-      ? 'linear-gradient(135deg, #6d55a8 0%, #8b5cf6 100%)'
-      : 'linear-gradient(135deg, #3b9ab8 0%, #6c5ce7 100%)'};
+      ? 'linear-gradient(135deg, #7f1e23 0%, #ab2f2c 100%)'
+      : 'linear-gradient(135deg, #982226 0%, #c6352c 55%, #de5635 100%)'};
   color: #ffffff;
   padding: 12px 28px;
   min-width: 148px;
@@ -182,12 +186,12 @@ export const PrimaryButton = styled.button`
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(108, 92, 231, 0.28);
+  box-shadow: 0 8px 20px rgba(176, 40, 38, 0.32);
   transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px rgba(108, 92, 231, 0.36);
+    box-shadow: 0 10px 24px rgba(176, 40, 38, 0.42);
   }
 
   &:active {
@@ -196,9 +200,9 @@ export const PrimaryButton = styled.button`
 `;
 
 export const SecondaryButton = styled.button`
-  border: 1.5px solid #d5cee8;
-  background: ${({ $active }) => ($active ? '#eef9fb' : '#ffffff')};
-  color: #251742;
+  border: 1.5px solid #e4d8d6;
+  background: ${({ $active }) => ($active ? '#fdf3f0' : '#ffffff')};
+  color: #2c1518;
   padding: 10px 15px;
   border-radius: 999px;
   font-size: 0.9rem;
@@ -207,8 +211,8 @@ export const SecondaryButton = styled.button`
   transition: all 0.18s ease;
 
   &:hover:not(:disabled) {
-    border-color: #7c5cbf;
-    background: #f5f1fc;
+    border-color: #c6352c;
+    background: #fdf2ef;
   }
 
   &:disabled {
@@ -220,18 +224,18 @@ export const SecondaryButton = styled.button`
 export const SpaceHint = styled.p`
   margin: 14px 0 0;
   font-size: 0.8rem;
-  color: #7a7091;
+  color: #7d6469;
   text-align: center;
   line-height: 1.5;
 `;
 
 export const SafetyInlineLink = styled.a`
-  color: #6b4cb5;
+  color: #b0302b;
   text-decoration: underline;
   font-weight: 500;
 
   &:hover {
-    color: #3b9ab8;
+    color: #d45233;
   }
 `;
 
@@ -269,17 +273,18 @@ export const TableCard = styled.div`
 
 export const TableHeader = styled.div`
   margin-bottom: 12px;
+  text-align: center;
 
   h2 {
     margin: 0 0 4px;
     font-size: 1.12rem;
-    color: #140627;
+    color: #e67e35;
   }
 
   p {
     margin: 0;
     font-size: 0.82rem;
-    color: #6b6182;
+    color: #d47131;
   }
 `;
 

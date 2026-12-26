@@ -1,6 +1,6 @@
 export const translations = {
   uk: {
-    brand: 'BreathHolding',
+    brand: 'KumbhaFlow',
     nav: {
       home: 'Тренажер',
       description: 'Опис методики',
@@ -138,7 +138,7 @@ export const translations = {
     },
     aboutPage: {
       title: 'Про проєкт',
-      body: 'BreathHolding — це спокійний візуальний тренажер для регулярної практики кумбхаки та пранаями за покроковою таблицею дихальних циклів. Проєкт створено з любов’ю, щоб підтримувати уважну та послідовну щоденну практику без відволікання на секундомір.',
+      body: 'KumbhaFlow — це спокійний візуальний тренажер для регулярної практики кумбхаки та пранаями за покроковою таблицею дихальних циклів. Проєкт створено з любов’ю, щоб підтримувати уважну та послідовну щоденну практику без відволікання на секундомір.',
     },
     contactsPage: {
       title: 'Контакти',
@@ -149,7 +149,7 @@ export const translations = {
     },
   },
   en: {
-    brand: 'BreathHolding',
+    brand: 'KumbhaFlow',
     nav: {
       home: 'Trainer',
       description: 'Method Guide',
@@ -287,7 +287,7 @@ export const translations = {
     },
     aboutPage: {
       title: 'About the Project',
-      body: 'BreathHolding is a calm visual trainer for regular kumbhaka and pranayama practice following a structured progression of breathing cycles. Created to support steady, attentive daily practice without needing to watch a stopwatch.',
+      body: 'KumbhaFlow is a calm visual trainer for regular kumbhaka and pranayama practice following a structured progression of breathing cycles. Created to support steady, attentive daily practice without needing to watch a stopwatch.',
     },
     contactsPage: {
       title: 'Contacts',
